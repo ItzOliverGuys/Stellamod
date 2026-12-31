@@ -9,8 +9,8 @@ float2 centerPoint;
 float2 centerPoint2;
 float time;
 
-Texture3D ColorSpectrumTexture;
-sampler3D ColorSpectrumTextureSampler = sampler_state
+Texture2D ColorSpectrumTexture;
+sampler2D ColorSpectrumTextureSampler = sampler_state
 {
     Texture = <ColorSpectrumTexture>;
     magfilter = POINT;

@@ -26,8 +26,8 @@ sampler2D noiseSampler = sampler_state
 float time;
 float2 texelSize;
 float4 outlineColor;
-Texture3D ColorSpectrumTexture;
-sampler3D ColorSpectrumTextureSampler = sampler_state
+Texture2D ColorSpectrumTexture;
+sampler2D ColorSpectrumTextureSampler = sampler_state
 {
     Texture = <ColorSpectrumTexture>;
     magfilter = POINT;

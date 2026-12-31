@@ -7,7 +7,7 @@ using Terraria.ModLoader;
 
 namespace Stellamod.WorldG;
 
-[Autoload(Side = ModSide.Client)]
+[Autoload]
 public class GenerationTextureManager : ModSystem
 {
     public static GenerationTextureManager Instance { get; private set; }
@@ -16,13 +16,17 @@ public class GenerationTextureManager : ModSystem
     {
         base.Load();
         Instance = this;
-        Main.QueueMainThreadAction(LoadPrefabAssets);
+        Prefabs = new Dictionary<string, GenerationPrefab>();
+        if (!Main.dedServ)
+            Main.QueueMainThreadAction(LoadPrefabAssets);
     }
     public override void Unload()
     {
         base.Unload();
         Instance = null;
-        Main.QueueMainThreadAction(UnloadPrefabAssets);
+        Prefabs = null;
+        if (!Main.dedServ)
+            Main.QueueMainThreadAction(UnloadPrefabAssets);
     }
 
     private void UnloadPrefabAssets()
@@ -46,5 +50,11 @@ public class GenerationTextureManager : ModSystem
         }
     }
 
-    public GenerationPrefab GetPrefab(string name) => Prefabs[name];
+    public GenerationPrefab GetPrefab(string name)
+    {
+        // Dedicated servers have no texture assets, so prefab passes get null.
+        if (Prefabs == null)
+            return null;
+        return Prefabs.TryGetValue(name, out GenerationPrefab prefab) ? prefab : null;
+    }
 }

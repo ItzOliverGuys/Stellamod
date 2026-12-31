@@ -6,8 +6,8 @@ sampler2D trailTex = sampler_state
 };
 float time;
 float distortionStrength;
-Texture3D ColorSpectrumTexture;
-sampler3D ColorSpectrumTextureSampler = sampler_state
+Texture2D ColorSpectrumTexture;
+sampler2D ColorSpectrumTextureSampler = sampler_state
 {
     Texture = <ColorSpectrumTexture>;
     magfilter = POINT;

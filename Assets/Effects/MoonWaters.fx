@@ -44,8 +44,8 @@ sampler2D NoiseTextureSampler = sampler_state
     AddressV = wrap;
 };
 
-Texture3D ColorSpectrumTexture;
-sampler3D ColorSpectrumTextureSampler = sampler_state
+Texture2D ColorSpectrumTexture;
+sampler2D ColorSpectrumTextureSampler = sampler_state
 {
     Texture = <ColorSpectrumTexture>;
     magfilter = POINT;
@@ -54,6 +54,17 @@ sampler3D ColorSpectrumTextureSampler = sampler_state
     AddressU = clamp;
     AddressV = clamp;
 };
+// 16x16x16 palette LUT packed as a 256x16 2D atlas (16 slices side by side).
+// Avoids 3D texture samplers, which GLSL ES 3 in tMLP cannot compile without an explicit precision.
+float4 SampleColorSpectrum(float3 rgb)
+{
+    float3 c = clamp(rgb, 0.0, 1.0);
+    float slice = min(15.0, floor(c.b * 16.0));
+    float2 uv = float2((slice * 16.0 + min(15.0, floor(c.r * 16.0)) + 0.5) / 256.0,
+                       (min(15.0, floor(c.g * 16.0)) + 0.5) / 16.0);
+    return tex2D(ColorSpectrumTextureSampler, uv);
+}
+
 
 Texture2D EdgeTexture;
 sampler2D EdgeTextureSampler = sampler_state
@@ -446,7 +457,7 @@ float4 CombinePalettePS(VertexShaderOutput input) : COLOR
     float4 fancyWaterColor = tex2D(WaterTextureSampler, coords);
     fancyWaterColor.rgb *= 0.99;
     fancyWaterColor *= 1.0 - edgeMap;
-    float4 colorToMapTo = tex3D(ColorSpectrumTextureSampler, fancyWaterColor.rgb);
+    float4 colorToMapTo = SampleColorSpectrum(fancyWaterColor.rgb);
     fancyWaterColor = colorToMapTo * fancyWaterColor.a;
     float4 heightMapColor = tex2D(HeightMapTextureSampler, coords);
     float4 finalColor = fancyWaterColor * baseWaterColor.a * (1.0 - lavaMult) + baseWaterColor * lavaMult;
@@ -471,7 +482,7 @@ float4 CombinePaletteGlossyPS(VertexShaderOutput input) : COLOR
     float4 fancyWaterColor = tex2D(WaterTextureSampler, coords);
     fancyWaterColor.rgb *= 0.99;
     fancyWaterColor *= 1.0 - edgeMap;
-    float4 colorToMapTo = tex3D(ColorSpectrumTextureSampler, fancyWaterColor.rgb);
+    float4 colorToMapTo = SampleColorSpectrum(fancyWaterColor.rgb);
     fancyWaterColor = colorToMapTo * fancyWaterColor.a;
     float4 heightMapColor = tex2D(HeightMapTextureSampler, coords);
     float4 finalColor = fancyWaterColor * baseWaterColor.a * (1.0 - lavaMult) + baseWaterColor * lavaMult;

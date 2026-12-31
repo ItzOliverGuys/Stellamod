@@ -125,7 +125,7 @@ public class WorldGenCommand : ConsoleCommand
 
                     var t = Main.LocalPlayer.Center.ToTileCoordinates();
                     t.Y -= 1000;
-                    prefab.PasteErase(t.X, t.Y, PrefabPlacementType.FromTopCenter, SetTile);
+                    prefab?.PasteErase(t.X, t.Y, PrefabPlacementType.FromTopCenter, SetTile);
                 }
                 return true;
             case "darkspace":

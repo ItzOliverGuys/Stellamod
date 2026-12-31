@@ -388,6 +388,8 @@ public partial class StellaWorld : ModSystem
 
         caveOrigin.Y -= 800;
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("TreasureTrove");
+        if (prefab == null)
+            return;
         Rectangle bounds = prefab.GetBounds(caveOrigin.X, caveOrigin.Y, PrefabPlacementType.FromTopCenter);
 
         //Fill up area with random tiles fr
@@ -405,7 +407,7 @@ public partial class StellaWorld : ModSystem
             }
         }
 
-        prefab.PasteErase(caveOrigin, PrefabPlacementType.FromTopCenter);
+        prefab?.PasteErase(caveOrigin, PrefabPlacementType.FromTopCenter);
     }
 
     private void WorldGen_CraftsMenCaves(GenerationProgress progress, GameConfiguration configuration)
@@ -415,7 +417,7 @@ public partial class StellaWorld : ModSystem
         caveOrigin.X -= 310;
         caveOrigin.Y += 100;
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("CraftsmanTunnels");
-        prefab.PasteErase(caveOrigin, PrefabPlacementType.FromTopCenter);
+        prefab?.PasteErase(caveOrigin, PrefabPlacementType.FromTopCenter);
     }
 
     private void WorldGen_WaterWobbleCave(GenerationProgress progress, GameConfiguration configuration)
@@ -425,6 +427,8 @@ public partial class StellaWorld : ModSystem
         caveOrigin.X += 60;
         caveOrigin.Y += 334;
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("WaterWobbleCave");
+        if (prefab == null)
+            return;
         Rectangle bounds = prefab.GetBounds(caveOrigin.X, caveOrigin.Y, PrefabPlacementType.FromTopRight);
 
 
@@ -462,7 +466,7 @@ public partial class StellaWorld : ModSystem
             }
         }
 
-        prefab.PasteErase(caveOrigin, PrefabPlacementType.FromTopRight);
+        prefab?.PasteErase(caveOrigin, PrefabPlacementType.FromTopRight);
     }
 
     private void WorldGen_AegislavFull(GenerationProgress progress, GameConfiguration configuration)
@@ -845,7 +849,7 @@ public partial class StellaWorld : ModSystem
 
         CoralwaysLocation = new Point(caveOriginX - 150, caveOriginY);
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("HarmonicCoralways");
-        prefab.PasteErase(caveOriginX, caveOriginY, PrefabPlacementType.FromTopCenter);
+        prefab?.PasteErase(caveOriginX, caveOriginY, PrefabPlacementType.FromTopCenter);
 
         //Set random reef blocks
         ScatterBlotchEdges(200, TileID.ShellPile);
@@ -966,7 +970,7 @@ public partial class StellaWorld : ModSystem
         }
 
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("Junkyard");
-        prefab.PasteErase(caveOriginX, caveOriginY, PrefabPlacementType.FromTopCenter);
+        prefab?.PasteErase(caveOriginX, caveOriginY, PrefabPlacementType.FromTopCenter);
     }
 
     private void WorldGenJungleSurfaceCaves(GenerationProgress progress, GameConfiguration configuration)
@@ -976,7 +980,7 @@ public partial class StellaWorld : ModSystem
         int caveOriginY = MarshLocation.Y;
         caveOriginY -= 35;
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("JungleTop");
-        prefab.PasteErase(caveOriginX, caveOriginY, PrefabPlacementType.FromTopCenter);
+        prefab?.PasteErase(caveOriginX, caveOriginY, PrefabPlacementType.FromTopCenter);
     }
     private void WorldGenCapitalTerrain(GenerationProgress progress, GameConfiguration configuration)
     {
@@ -1487,6 +1491,8 @@ public partial class StellaWorld : ModSystem
         int dungeonLayoutCount = 1;
         string path = $"MistyDungeon_{WorldGen.genRand.Next(dungeonLayoutCount) + 1}";
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab(path);
+        if (prefab == null)
+            return;
         DungeonChart chart = DungeonChart.FromPrefab(prefab);
         Room[] map = Dungeonizer.GenerateFromChart(prefabs, chart, WorldGen.genRand);
         int[] tileBlend = new int[]
@@ -2326,7 +2332,7 @@ public partial class StellaWorld : ModSystem
             }
         }
        colosseumPoint.Y += 127;
-        prefab.PasteErase(colosseumPoint.X, colosseumPoint.Y, PrefabPlacementType.FromBottomCenter, SetTile);
+        prefab?.PasteErase(colosseumPoint.X, colosseumPoint.Y, PrefabPlacementType.FromBottomCenter, SetTile);
         var area = TileUtilities.CenterTileRectangle(colosseumPoint, 1400, 800);
         //area = area.CenterPad(128);
         area = TileUtilities.Clamp(area);
@@ -3690,7 +3696,7 @@ public partial class StellaWorld : ModSystem
             {
                 int originX = GenVars.jungleOriginX;
                 int x = genRand.Next(originX - 1000, originX + 1000);
-                int y = genRand.Next((int)GenVars.worldSurfaceLow - 25, Main.maxTilesY);
+                int y = genRand.Next((int)GenVars.worldSurfaceLow - 25, Main.maxTilesY - 1);
                 if (x < 0 || x >= Main.maxTilesX)
                     continue;
 
@@ -3944,8 +3950,7 @@ public partial class StellaWorld : ModSystem
 
             }
         }
-        Rectangle bounds = prefab.GetBounds(caveOrigin.X, caveOrigin.Y, PrefabPlacementType.FromTopRight);
-        prefab.PasteErase(caveOrigin, PrefabPlacementType.FromTopRight, SetTile);
+        prefab?.PasteErase(caveOrigin, PrefabPlacementType.FromTopRight, SetTile);
 
         SavedGenerationParameters.FableFarEdgeLocation = fableFalloffEnd;
     }
@@ -4385,7 +4390,7 @@ public partial class StellaWorld : ModSystem
         Structurizer.ProtectStructure(gilatineHousePoint, path);
         /*
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("GilatineCave");
-        prefab.PasteErase(gilatineHousePoint.X, gilatineHousePoint.Y, new Point(55, 0));*/
+        prefab?.PasteErase(gilatineHousePoint.X, gilatineHousePoint.Y, new Point(55, 0));*/
         progress.Message = "I'm Racist.";
     }
 
@@ -5547,7 +5552,7 @@ public partial class StellaWorld : ModSystem
         for (int k = 0; k < (int)((double)(Main.maxTilesX * Main.maxTilesY * 8.2f) * 6E-04); k++)
         {
             int X = WorldGen.genRand.Next(100, Main.maxTilesX - 100);
-            int Y = WorldGen.genRand.Next((int)Main.worldSurface, Main.maxTilesY);
+            int Y = WorldGen.genRand.Next((int)Main.worldSurface, Main.maxTilesY - 1);
             int yBelow = Y + 1;
             Vector2 WallPosition = new Vector2(X, yBelow);
             if (!WorldGen.SolidTile(X, yBelow))
@@ -6103,10 +6108,13 @@ public partial class StellaWorld : ModSystem
 
         //TODO: after building the structure replace it with that.
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("STARRHouse");
-        Rectangle rect = new Rectangle(starrHousePoint.X, starrHousePoint.Y, prefab.Width, prefab.Height);
+        Rectangle rect = prefab != null
+            ? new Rectangle(starrHousePoint.X, starrHousePoint.Y, prefab.Width, prefab.Height)
+            : Structurizer.ReadRectangle("Structures/StarrsRoyalHouse");
+        rect.Location = starrHousePoint;
         VeilGen.KillZTilesInArea(rect);
        // prefab.PasteErase(starrHousePoint.X, starrHousePoint.Y, PrefabPlacementType.FromTopLeft, PlaceBlock);
-        prefab.PasteErase(starrHousePoint.X, starrHousePoint.Y, PrefabPlacementType.FromTopLeft, SetTile);
+        prefab?.PasteErase(starrHousePoint.X, starrHousePoint.Y, PrefabPlacementType.FromTopLeft, SetTile);
         SavedGenerationParameters.StarrHouseRectangle = rect;
 
         Structurizer.PlaceAndProtect(new()

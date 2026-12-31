@@ -413,6 +413,8 @@ public partial class VeilGen
         int maxCaveCount = 9;
         string caveToPlace = $"CavernCave_{genRand.Next(maxCaveCount) + 1}";
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab(caveToPlace);
+        if (prefab == null)
+            return false;
         prefab.PasteErase(x, y, PrefabPlacementType.FromCenter);
 
         //Basically we're just sprinkling blotches everywhere and then smoothing it out with automata to create variation within the same room type

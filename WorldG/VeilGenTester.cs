@@ -68,7 +68,7 @@ public class VeilGenTester : ModItem
         }
 
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("IlluriaBase");
-        prefab.PasteErase(mouseTile.X, mouseTile.Y, PrefabPlacementType.FromTopLeft, SetTile);
+        prefab?.PasteErase(mouseTile.X, mouseTile.Y, PrefabPlacementType.FromTopLeft, SetTile);
 
     }
     private static void AbyssTest()

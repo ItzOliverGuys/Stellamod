@@ -13,7 +13,7 @@ using Terraria.ModLoader;
 
 namespace Stellamod.Assets.ContentReader.Pal;
 
-public record class Palette(Vector3[] Colors, Texture3D ColorAtlas);
+public record class Palette(Vector3[] Colors, Texture2D ColorAtlas);
 
 [Autoload(false)]
 public class PalFileReader :
@@ -40,7 +40,7 @@ public class PalFileReader :
     private Palette CreatePalette(Stream stream)
     {
         Vector3[] palette = ReadPaletteVector3(stream);
-        Texture3D colorSpectrum = CreateColorSpectrumTexture(palette);
+        Texture2D colorSpectrum = CreateColorSpectrumTexture(palette);
         return new Palette(palette, colorSpectrum);
     }
 
@@ -289,11 +289,11 @@ public class PalFileReader :
         return selectedColor;
     }
 
-    public static Texture3D CreateColorSpectrumTexture(Color[] palette)
+    public static Texture2D CreateColorSpectrumTexture(Color[] palette)
     {
         int colorDimension = 16;
         GraphicsDevice graphicsDevice = Main.graphics.GraphicsDevice;
-        Texture3D colorSpectrumTexture = new Texture3D(graphicsDevice, colorDimension, colorDimension, colorDimension, false, SurfaceFormat.Color);
+        Texture2D colorSpectrumTexture = new Texture2D(graphicsDevice, colorDimension * colorDimension, colorDimension, false, SurfaceFormat.Color);
 
         float numColors = colorDimension * colorDimension * colorDimension;
         Color[] pixelsToSet = new Color[colorDimension * colorDimension * colorDimension];
@@ -304,7 +304,7 @@ public class PalFileReader :
             {
                 Parallel.For(0, colorDimension, z =>
                 {
-                    int indexOfPixel = z * colorDimension * colorDimension + y * colorDimension + x;
+                    int indexOfPixel = y * colorDimension * colorDimension + z * colorDimension + x;
 
                     //Calculate RGB values based on the size of the texture
                     float r = x;
@@ -330,11 +330,11 @@ public class PalFileReader :
         colorSpectrumTexture.SetData(pixelsToSet);
         return colorSpectrumTexture;
     }
-    public static Texture3D CreateColorSpectrumTexture(Vector3[] palette)
+    public static Texture2D CreateColorSpectrumTexture(Vector3[] palette)
     {
         int colorDimension = 16;
         GraphicsDevice graphicsDevice = Main.graphics.GraphicsDevice;
-        Texture3D colorSpectrumTexture = new Texture3D(graphicsDevice, colorDimension, colorDimension, colorDimension, false, SurfaceFormat.Color);
+        Texture2D colorSpectrumTexture = new Texture2D(graphicsDevice, colorDimension * colorDimension, colorDimension, false, SurfaceFormat.Color);
 
         float numColors = colorDimension * colorDimension * colorDimension;
         Color[] pixelsToSet = new Color[colorDimension * colorDimension * colorDimension];
@@ -345,7 +345,7 @@ public class PalFileReader :
             {
                 Parallel.For(0, colorDimension, z =>
                 {
-                    int indexOfPixel = z * colorDimension * colorDimension + y * colorDimension + x;
+                    int indexOfPixel = y * colorDimension * colorDimension + z * colorDimension + x;
 
                     //Calculate RGB values based on the size of the texture
 

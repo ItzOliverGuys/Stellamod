@@ -75,8 +75,10 @@ public partial class VeilGen
             "SprayPaint_4"
         };
         GenerationTextureManager generationTextureManager = GenerationTextureManager.Instance;
+        if (generationTextureManager == null)
+            return;
         var prefabPath = prefabs[MoonUtils.Rand.Next(prefabs.Length)];
         var prefab = generationTextureManager.GetPrefab(prefabPath);
-        prefab.PasteErase(new Point(x, y), PrefabPlacementType.FromCenter, manipulator);
+        prefab?.PasteErase(new Point(x, y), PrefabPlacementType.FromCenter, manipulator);
     }
 }

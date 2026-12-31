@@ -32,7 +32,7 @@ public class PalettizerShader : BaseShader
         }
     }
 
-    public Texture3D PaletteTexture
+    public Texture2D PaletteTexture
     {
         set
         {

@@ -161,8 +161,8 @@ public class Stellamod : Mod
 
     private void CreateDefaultPaletteValue()
     {
-        Texture3D tex3d = new Texture3D(Main.graphics.GraphicsDevice, 1, 1, 1, false, SurfaceFormat.Color);
-        Asset<Palette>.DefaultValue = new Palette(new Vector3[1], tex3d);
+        Texture2D tex2d = new Texture2D(Main.graphics.GraphicsDevice, 1, 1, false, SurfaceFormat.Color);
+        Asset<Palette>.DefaultValue = new Palette(new Vector3[1], tex2d);
     }
 
     public override IContentSource CreateDefaultContentSource()

@@ -39,7 +39,7 @@ public class DitheredColorPaletteShader : CrystalShader<DitheredColorPaletteShad
             Effect.Parameters["screenSize"].SetValue(value);
         }
     }
-    public Texture3D ColorAtlasTexture
+    public Texture2D ColorAtlasTexture
     {
         set
         {
@@ -63,7 +63,7 @@ public class DitheredColorPaletteShader : CrystalShader<DitheredColorPaletteShad
         }
     }
 
-    public static DitheredColorPaletteShader PrepareForDrawing(Texture3D colorAtlas, Vector2 targetSize)
+    public static DitheredColorPaletteShader PrepareForDrawing(Texture2D colorAtlas, Vector2 targetSize)
     {
         DitheredColorPaletteShader paletteShader = ShaderContent.GetInstance<DitheredColorPaletteShader>();
         paletteShader.DitherAlpha = 0.5f;
