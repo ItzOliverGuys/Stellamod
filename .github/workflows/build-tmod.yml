@@ -1,0 +1,28 @@
+name: Build Stellamod.tmod
+
+on:
+  push:
+    branches: [no-more-updates]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build mod
+        run: dotnet build -c Release -p:TmlBuildUseShaderCompile=false
+      - name: Locate .tmod
+        id: find
+        run: |
+          TMOD=$(find "$HOME" "$GITHUB_WORKSPACE" -name Stellamod.tmod -type f 2>/dev/null | head -1)
+          test -n "$TMOD"
+          echo "path=$TMOD" >> "$GITHUB_OUTPUT"
+          ls -lh "$TMOD"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Stellamod
+          path: ${{ steps.find.outputs.path }}
