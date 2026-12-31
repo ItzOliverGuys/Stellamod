@@ -5,6 +5,9 @@ on:
     branches: [no-more-updates]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-latest
@@ -26,3 +29,13 @@ jobs:
         with:
           name: Stellamod
           path: ${{ steps.find.outputs.path }}
+      - name: Create draft prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete temp-stellamod-fixed --yes || true
+          gh release create temp-stellamod-fixed "${{ steps.find.outputs.path }}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Stellamod.tmod (tMLP GLES3 + dedicated-server fix)" \
+            --notes "Built by GitHub Actions from no-more-updates: 2D palette atlas (no sampler3D) and dedicated-server worldgen fixes." \
+            --draft --prerelease
