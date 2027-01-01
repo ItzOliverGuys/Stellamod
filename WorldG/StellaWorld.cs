@@ -1130,8 +1130,41 @@ public partial class StellaWorld : ModSystem
     private void WorldGenSpawnPoint(GenerationProgress progress, GameConfiguration configuration)
     {
         progress.Message = "Placing Spawn Point";
-        Main.spawnTileX = 16;
-        Main.spawnTileY = 16;
+        SnapSpawnToGround(16, 16);
+    }
+
+    public static void SnapSpawnToGround(int x, int y)
+    {
+        x = Math.Clamp(x, 10, Main.maxTilesX - 10);
+        for (int ty = Math.Clamp(y, 1, Main.maxTilesY - 10); ty < Main.maxTilesY - 4; ty++)
+        {
+            if (WorldGen.SolidTile(x, ty))
+            {
+                Main.spawnTileX = x;
+                Main.spawnTileY = Math.Max(1, ty - 3);
+                return;
+            }
+        }
+        Main.spawnTileX = x;
+        Main.spawnTileY = Math.Max(1, (int)Main.worldSurface + 10);
+    }
+
+    public override void OnWorldLoad()
+    {
+        base.OnWorldLoad();
+        int x = Main.spawnTileX;
+        int y = Main.spawnTileY;
+        if (x < 10 || x >= Main.maxTilesX - 10 || y < 40 || y >= Main.maxTilesY - 10)
+        {
+            SnapSpawnToGround(x, y);
+            return;
+        }
+        for (int dy = 0; dy <= 50; dy++)
+        {
+            if (WorldGen.SolidTile(x, y + dy))
+                return;
+        }
+        SnapSpawnToGround(x, y);
     }
 
     private void WorldGenHeight(GenerationProgress progress, GameConfiguration configuration)
