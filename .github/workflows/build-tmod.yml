@@ -29,13 +29,13 @@ jobs:
         with:
           name: Stellamod
           path: ${{ steps.find.outputs.path }}
-      - name: Create draft prerelease
+      - name: Create prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete temp-stellamod-fixed --yes || true
-          gh release create temp-stellamod-fixed "${{ steps.find.outputs.path }}" \
+          TAG="auto-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}"
+          gh release create "$TAG" "${{ steps.find.outputs.path }}" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Stellamod.tmod (tMLP GLES3 + dedicated-server fix)" \
-            --notes "Built by GitHub Actions from no-more-updates: 2D palette atlas (no sampler3D) and dedicated-server worldgen fixes." \
-            --draft --prerelease
+            --title "Stellamod.tmod CI #${GITHUB_RUN_NUMBER}" \
+            --notes "Automated build from ${GITHUB_SHA} on no-more-updates." \
+            --prerelease
