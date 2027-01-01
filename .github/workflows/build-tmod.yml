@@ -10,14 +10,14 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
       - name: Build mod
-        run: dotnet build -c Release -p:TmlBuildUseShaderCompile=false
+        run: dotnet build -c Release -p:TmlBuildUseShaderCompile=false -p:EnableDefaultCompileItems=false
       - name: Locate .tmod
         id: find
         run: |
