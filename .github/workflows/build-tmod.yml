@@ -17,7 +17,7 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - name: Build mod
-        run: dotnet build -c Release -p:TmlBuildUseShaderCompile=false -p:EnableDefaultCompileItems=false
+        run: dotnet build -c Release -p:TmlBuildUseShaderCompile=false
       - name: Locate .tmod
         id: find
         run: |
