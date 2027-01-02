@@ -1135,18 +1135,33 @@ public partial class StellaWorld : ModSystem
 
     public static void SnapSpawnToGround(int x, int y)
     {
-        x = Math.Clamp(x, 10, Main.maxTilesX - 10);
-        for (int ty = Math.Clamp(y, 1, Main.maxTilesY - 10); ty < Main.maxTilesY - 4; ty++)
+        int minX = Math.Clamp(x, 10, Main.maxTilesX - 10);
+        int startY = Math.Clamp(y, 1, Main.maxTilesY - 10);
+        for (int dx = 0; dx < 200; dx++)
         {
-            if (WorldGen.SolidTile(x, ty))
+            foreach (int testX in new[] { minX + dx, minX - dx })
             {
-                Main.spawnTileX = x;
-                Main.spawnTileY = Math.Max(1, ty - 3);
-                return;
+                if (testX < 10 || testX >= Main.maxTilesX - 10)
+                    continue;
+                for (int ty = startY; ty < Main.maxTilesY - 4; ty++)
+                {
+                    if (WorldGen.SolidTile(testX, ty))
+                    {
+                        Main.spawnTileX = testX;
+                        Main.spawnTileY = Math.Max(1, ty - 3);
+                        return;
+                    }
+                }
             }
         }
-        Main.spawnTileX = x;
+        Main.spawnTileX = minX;
         Main.spawnTileY = Math.Max(1, (int)Main.worldSurface + 10);
+    }
+
+    public override void PostWorldGen()
+    {
+        base.PostWorldGen();
+        SnapSpawnToGround(Main.spawnTileX, Main.spawnTileY);
     }
 
     public override void OnWorldLoad()
@@ -4474,8 +4489,7 @@ public partial class StellaWorld : ModSystem
             Point spawnLocation = Loc;
             spawnLocation.X += 92;
             spawnLocation.Y -= 44;
-            Main.spawnTileX = spawnLocation.X;
-            Main.spawnTileY = spawnLocation.Y;
+            SnapSpawnToGround(spawnLocation.X, spawnLocation.Y);
 
             //Place the Training Grounds
             string trainingGroundsPath = "Structures/TrainingGrounds";
